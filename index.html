@@ -646,6 +646,8 @@ section.right { align-items: flex-end; }
 
 .pub { padding: 44px 46px; }
 
+.pub + .pub { margin-top: 24px; }
+
 .pub .journal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
 
 .pub h3 { font-family: var(--serif); font-weight: 300; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.12; margin: 22px 0 18px; }
@@ -931,7 +933,7 @@ footer {
                 <div class="r-head"><span class="r-idx">R—02</span><span class="tag">2024 — 2025</span></div>
                 <h3>Simplified UTCI Calculation Using Symbolic Regression</h3>
                 <p>Simplified UTCI computation for heatwave analysis and climate projection in China using reanalysis and climate model data.</p>
-                <div class="r-tags"><span class="tag gold">Under review</span><span class="tag">Symbolic regression</span><span class="tag">Heatwaves</span></div>
+                <div class="r-tags"><a class="tag gold" href="https://doi.org/10.1175/JAMC-D-26-0061.1" target="_blank" rel="noopener">Published · JAMC 2026</a><span class="tag">Symbolic regression</span><span class="tag">Heatwaves</span></div>
             </article>
 
             <article class="panel r-card reveal" style="--d:.35s">
@@ -1086,6 +1088,18 @@ footer {
         <div class="kicker reveal">07 · Signal</div>
         <h2 class="title reveal">Publications</h2>
         <article class="panel pub reveal" style="--d:.15s">
+            <div class="journal"><span class="mono">Journal of Applied Meteorology and Climatology · Vol. 65</span><span class="tag gold">2026</span></div>
+            <h3><a href="https://journals.ametsoc.org/view/journals/apme/65/12/JAMC-D-26-0061.1.xml" target="_blank" rel="noopener">Simplifying Universal Thermal Climate Index Calculations with Symbolic Regression: Analyzing Extreme Heat Waves in China</a></h3>
+            <p class="cite">
+                Kong, W., and K. M. R. Hunt, 2026: <em>Simplifying Universal Thermal Climate Index Calculations with Symbolic Regression: Analyzing Extreme Heat Waves in China</em>.
+                <em>J. Appl. Meteor. Climatol.</em>, <strong>65</strong>, 1957–1984.
+            </p>
+            <div class="pub-actions">
+                <a class="pill" href="https://doi.org/10.1175/JAMC-D-26-0061.1" target="_blank" rel="noopener"><span class="mono">DOI</span>10.1175/JAMC-D-26-0061.1</a>
+                <a class="pill" href="https://journals.ametsoc.org/view/journals/apme/65/12/JAMC-D-26-0061.1.xml" target="_blank" rel="noopener">Read article ↗</a>
+            </div>
+        </article>
+        <article class="panel pub reveal" style="--d:.2s">
             <div class="journal"><span class="mono">Bulletin of the American Meteorological Society · Vol. 105</span><span class="tag gold">2024</span></div>
             <h3><a href="https://journals.ametsoc.org/view/journals/bams/105/12/BAMS-D-23-0222.1.xml" target="_blank" rel="noopener">Desert–Oasis Convergence Line and Deep Convection Experiment (DECODE)</a></h3>
             <p class="cite">
@@ -1098,7 +1112,7 @@ footer {
             </div>
         </article>
 
-        <div class="contact reveal" style="--d:.2s">
+        <div class="contact reveal" style="--d:.25s">
             <div class="kicker" style="justify-content:center">Contact</div>
             <div class="big">Let’s forecast<br><em>what comes next.</em></div>
             <div class="contact-links">
