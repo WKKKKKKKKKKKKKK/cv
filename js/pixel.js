@@ -698,4 +698,75 @@
         addEventListener('resize', resize);
         if (!still) animate(canvas, 24, function (now) { began = began || now; draw((now - began) / 1000 % LOOP); });
     })();
+
+    // ------------------------------------------------------------ the route so far, on a world map
+    (function () {
+        var STOPS = [[32.21, 118.72], [51.44, -0.94], [22.31, 39.10]]; // Nanjing, Reading, Thuwal
+        var DEPART = [1, 5.4], ARRIVE = [4.6, 7.8], LOOP = 12;
+        var UP = ['...#...', '...#...', '..###..', '.#####.', '#######', '...#...', '..###..'];
+        var DIAGONAL = ['.....##', '######.', '.#####.', '...###.', '..#.##.', '##...#.', '.#.....'];
+        var fig = document.getElementById('route'), canvas = fig.querySelector('canvas'), labels = fig.querySelectorAll('.stop');
+        var bytes = atob(LAND), s = null, began = 0, deg, land, legs;
+
+        function isLand(row, col) { var i = row * 360 + col; return bytes.charCodeAt(i >> 3) >> (7 - i % 8) & 1; }
+        function cell(p) { return [Math.floor((p[1] + 180) / deg), Math.floor((80 - p[0]) / deg)]; }
+        function vec(p) { var a = p[0] * Math.PI / 180, b = p[1] * Math.PI / 180; return [Math.cos(a) * Math.cos(b), Math.cos(a) * Math.sin(b), Math.sin(a)]; }
+        function greatCircle(p, q) {
+            var a = vec(p), b = vec(q), w = Math.acos(a[0] * b[0] + a[1] * b[1] + a[2] * b[2]), path = [];
+            for (var i = 0; i <= 600; i++) {
+                var f = Math.sin((1 - i / 600) * w) / Math.sin(w), g = Math.sin(i / 600 * w) / Math.sin(w);
+                var v = [0, 1, 2].map(function (k) { return f * a[k] + g * b[k]; });
+                var c = cell([Math.asin(v[2]) * 180 / Math.PI, Math.atan2(v[1], v[0]) * 180 / Math.PI]), last = path[path.length - 1];
+                if (!last || last[0] !== c[0] || last[1] !== c[1]) path.push(c);
+            }
+            return path;
+        }
+        function plane(x, y, dx, dy) {
+            var way = (Math.round(Math.atan2(dx, -dy) / (Math.PI / 4)) + 8) % 8, art = way % 2 ? DIAGONAL : UP;
+            art.forEach(function (row, j) {
+                for (var i = 0; i < 7; i++) if (row[i] === '#') {
+                    var a = i - 3, b = j - 3, k = way >> 1, c;
+                    while (k--) { c = a; a = -b; b = c; } // quarter turns clockwise
+                    s.set(x + a, y + b, INK);
+                }
+            });
+        }
+        function draw(t) {
+            s.px.set(land);
+            var flying = null;
+            legs.forEach(function (path, n) {
+                var f = Math.max(0, Math.min(1, (t - DEPART[n]) / (ARRIVE[n] - DEPART[n])));
+                f = f * f * (3 - 2 * f);
+                var end = Math.floor(f * (path.length - 1));
+                for (var i = 0; i < end; i++) if (i % 4 < 2) s.set(path[i][0], path[i][1], BLUE[3]);
+                if (f > 0 && f < 1) { var p = path[Math.max(0, end - 4)], q = path[Math.min(path.length - 1, end + 4)]; flying = [path[end][0], path[end][1], q[0] - p[0], q[1] - p[1]]; }
+            });
+            STOPS.forEach(function (p, n) {
+                var here = n === 0 ? t > 0.2 : t >= ARRIVE[n - 1], c = cell(p);
+                labels[n].style.opacity = here ? 1 : 0;
+                if (!here) return;
+                for (var j = -1; j < 2; j++) for (var i = -1; i < 2; i++) s.set(c[0] + i, c[1] + j, INK);
+            });
+            if (flying) plane.apply(null, flying);
+            s.flush();
+        }
+        function resize() {
+            var w = fig.clientWidth, size = w >= 600 ? 4 : w >= 480 ? 3 : 2;
+            if (!s || s.cell !== size) s = surface(canvas, size);
+            var cols = Math.floor(w / size);
+            if (!s.fit(cols, Math.round(136 * cols / 360))) return;
+            deg = 360 / cols;
+            land = new Uint32Array(s.w * s.h);
+            for (var y = 0; y < s.h; y++) for (var x = 0; x < s.w; x++) { // average the mask over each drawn pixel
+                for (var hit = 0, j = 0; j < 3; j++) for (var i = 0; i < 3; i++) hit += isLand(Math.min(135, Math.floor((y + (j + 0.5) / 3) * deg)), Math.min(359, Math.floor((x + (i + 0.5) / 3) * deg)));
+                if (hit > 4) land[y * s.w + x] = BLUE[0];
+            }
+            legs = [greatCircle(STOPS[0], STOPS[1]), greatCircle(STOPS[1], STOPS[2])];
+            STOPS.forEach(function (p, n) { var c = cell(p); labels[n].style.left = (c[0] + 0.5) * size + 'px'; labels[n].style.top = (c[1] + 0.5) * size + 'px'; });
+            draw(still ? LOOP : 0);
+        }
+        resize();
+        addEventListener('resize', resize);
+        if (!still) animate(canvas, 24, function (now) { began = began || now; draw((now - began) / 1000 % LOOP); });
+    })();
 })();

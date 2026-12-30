@@ -201,3 +201,10 @@ footer span { font-family: var(--mono); font-size: 13px; }
 .stage { position: relative; }
 .share { position: absolute; transform: translateY(-50%); font: 600 15px/1 var(--mono); color: var(--ink); opacity: 0; transition: opacity .3s; }
 @media (max-width: 640px) { .share { font-size: 13px; } }
+
+/* ---------- route map ---------- */
+.route { padding-top: 32px; border-top: 1px solid var(--line); }
+.route canvas { display: block; image-rendering: pixelated; }
+.stop { position: absolute; transform: translate(12px, -50%); font: 600 13px/1.25 var(--mono); color: var(--ink); opacity: 0; transition: opacity .3s; }
+.stop.west { transform: translate(calc(-100% - 12px), -50%); text-align: right; }
+@media (max-width: 640px) { .stop { font-size: 11px; transform: translate(8px, -40%); } .stop.west { transform: translate(calc(-100% - 8px), -50%); } }
